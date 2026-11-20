@@ -1,6 +1,26 @@
--- Set this to switch your default theme. Options below (see each block's
--- comment for style variants some themes support).
-local active = "tokyonight"
+-- Change active to one of: github-theme, catppuccin, tokyonight,
+-- no-clown-fiesta, material, mellifluous. Restart Neovim after changing it.
+local active = "github-theme"
+
+-- Choose each theme's variant here. Lualine follows the active colorscheme.
+local variants = {
+  -- github_light, github_light_default, github_light_high_contrast,
+  -- github_light_colorblind, github_light_tritanopia,
+  -- github_dark, github_dark_default, github_dark_dimmed
+  github = "github_light",
+  -- latte (light), frappe, macchiato, mocha
+  catppuccin = "mocha",
+  -- day (light), night, storm, moon
+  tokyonight = "night",
+  -- light, dark, dim
+  no_clown_fiesta = "dark",
+  -- lighter (light), darker, palenight, oceanic, deep ocean
+  material = "darker",
+  -- mellifluous, alduin, mountain, tender, kanagawa_dragon
+  mellifluous = "mellifluous",
+  -- light is supported by the mellifluous colorset; others use dark.
+  mellifluous_background = "dark",
+}
 
 -- Only the active theme is loaded at startup; the rest stay lazy so they can't
 -- fight over `:colorscheme`. `setup`/`load` must stay inside `is(...)` because
@@ -17,7 +37,7 @@ return {
     priority = 1000,
     config = function()
       require("catppuccin").setup({})
-      vim.cmd.colorscheme("catppuccin")
+      vim.cmd.colorscheme("catppuccin-" .. variants.catppuccin)
     end,
   },
   {
@@ -26,8 +46,7 @@ return {
     priority = 1000,
     config = function()
       require("tokyonight").setup({})
-      -- Styles: tokyonight-night, -storm, -moon, -day
-      vim.cmd.colorscheme("tokyonight-night")
+      vim.cmd.colorscheme("tokyonight-" .. variants.tokyonight)
     end,
   },
   {
@@ -37,8 +56,7 @@ return {
     priority = 1000,
     config = function()
       require("github-theme").setup({})
-      -- Styles: github_dark, github_dark_dimmed, github_light, ...
-      vim.cmd.colorscheme("github_dark")
+      vim.cmd.colorscheme(variants.github)
     end,
   },
   {
@@ -47,7 +65,7 @@ return {
     lazy = not is("no-clown-fiesta"),
     priority = 1000,
     config = function()
-      require("no-clown-fiesta").load({})
+      require("no-clown-fiesta").load({ theme = variants.no_clown_fiesta })
     end,
   },
   {
@@ -57,8 +75,7 @@ return {
     priority = 1000,
     config = function()
       require("material").setup({})
-      -- Styles: material, deep ocean, oceanic, palenight, darker
-      vim.g.material_style = "darker"
+      vim.g.material_style = variants.material
       vim.cmd.colorscheme("material")
     end,
   },
@@ -68,8 +85,8 @@ return {
     lazy = not is("mellifluous"),
     priority = 1000,
     config = function()
-      require("mellifluous").setup({})
-      -- Styles: mellifluous, alduin, mountain, rigoletto
+      vim.opt.background = variants.mellifluous_background
+      require("mellifluous").setup({ colorset = variants.mellifluous })
       vim.cmd.colorscheme("mellifluous")
     end,
   },
